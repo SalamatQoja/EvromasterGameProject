@@ -1,0 +1,167 @@
+body {
+    padding: 0;
+    overflow-x: hidden;
+}
+
+#root {
+    max-width: 100%;
+    /* margin: 0; */
+    padding: 0;
+    /* margin-top: 1px; */
+}
+
+.admin-panelshow {
+    width: 100%;
+    /* height: 700px; */
+    /* display: flex; */
+    /* overflow: hidden; */
+    margin: 0 auto;
+}
+
+.admin-panel {
+    /* width: 100%; */
+    height: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    border: 1px solid rgb(195, 219, 213);
+    margin: 0 auto;
+}
+
+.left-row {
+    margin-top: 35px;
+}
+
+
+h3 {
+    color: aliceblue;
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    margin-left: -65px;
+}
+
+.inform-row {
+    max-width: 100%;
+}
+
+.header-inform {
+    /* width: 1188px; */
+    display: flex;
+    flex-direction: column;
+    /* border: 1px solid rgb(3, 55, 42); */
+}
+
+.header-hr {
+    margin-left: -1045px;
+}
+
+.aside-word {
+    color: aliceblue;
+    font-family: "Montserrat", sans-serif;
+    /* font-optical-sizing: auto; */
+    font-weight: 400;
+    /* font-style: normal; */
+    margin-left: -50px;
+    /* font-size: 20px; */
+    /* margin-left: -10px; */
+}
+
+.aside-word2 {
+    margin-left: 10px;
+    color: aliceblue;
+    font-family: "Montserrat", sans-serif;
+
+}
+
+.aside-main {
+    width: 235px;
+    background-color: rgb(2, 76, 89);
+    background: rgb(2, 16, 89);
+    background: linear-gradient(30deg,
+            rgba(10, 106, 89, 1) 1%,
+            rgba(2, 76, 89, 1) 34%,
+            rgba(2, 176, 89, 1) 29%,
+            rgba(2, 236, 29, 1) 18%,
+            rgba(2, 76, 89, 1) 30%,
+            rgba(2, 76, 89, 1) 100%);
+
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.aside-ikon {
+    color: white;
+    transform: translate(-8px, 3.5px);
+}
+
+.aside-ikon2 {
+    transform: translate(-8px, 5px);
+    margin-left: -34px;
+
+}
+
+.aside-ikon3 {
+    transform: translate(-58px, 1px);
+    margin-left: 64px;
+    color: white;
+}
+
+.aside-ikon4 {
+    transform: translate(-9px);
+    margin-left: -34px;
+    color: aliceblue;
+}
+
+.aside-ikon5 {
+    /* transform: translate(-1px); */
+    margin-left: -34px;
+    color: aliceblue;
+}
+
+.header-menu {
+    height: 45px;
+    box-shadow: 2px 2px 1px 2px rgb(7, 120, 120);
+    background-color: rgb(243, 250, 253);
+}
+
+
+.button-row {
+    width: 100px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    height: 30px;
+    gap: 13px;
+    position: absolute;
+    right: 60px;
+    margin-top: 10px;
+
+}
+
+.superadmin {
+    border-radius: 50%;
+    padding: 15px 18px;
+    background-image: url(../img//images.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position-y: -5px;
+}
+
+.header-btn {
+    background-color: white;
+    padding: 1px 10px;
+    border: 1px solid rgb(199, 218, 226);
+    padding-bottom:23px;
+    margin-bottom: 5px;
+}
+
+.main-inform {
+    width: 1275px;
+    /* height: 650px; */
+    margin-top: 4px;
+    background-color: rgb(247, 249, 258);
+
+}

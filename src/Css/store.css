@@ -1,0 +1,96 @@
+.employe{
+    max-width: 1190px;
+    height: 510px;
+    margin-left: 30px;
+    border-radius: 23px;
+    overflow: auto;
+    /* background-color: rgb(247, 248, 258); */
+}
+
+.employe-size{
+    border-radius: 20px;
+    /* background-color: red; */
+    
+}
+
+.employe-inner{
+    max-width: 900px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    color: aqua;
+
+}
+
+.employe-title{
+    color: rgb(79, 96, 135);
+    /* transform: translateY(20px); */
+    position: absolute;
+    left: 0;
+    right: 270px;
+    top: 84px;
+}
+
+.employe-p{
+    color: rgb(40, 50, 82);
+}
+
+.employe-input{
+    width: 250px;
+    height: 35px;
+    position: absolute;
+    right: 468px;
+    bottom: 20px;
+    /* margin-left: 187px; */
+    padding-left: 10px;
+    /* transform: translateY(-25px); */
+    border: 1px solid rgb(226, 230, 236);
+    border-radius: 8px;
+}
+
+
+.employe-btn:hover{
+    background-color: rgb(50, 98, 98);
+}
+
+.employe-icon{
+    transform: translate(-4px,2px);
+}
+
+.employe-modal{
+    position: absolute;
+    width: 330px;
+    height: 460px;
+    inset: 0;
+    top: 150px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: white;
+    z-index: 999;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: 1px 2px 5px 2px rgb(202, 198, 198);
+    
+    
+}
+
+
+.modal-row{
+    width: 293px;
+    margin: 0 auto;
+    margin-top: 10px;
+}
+
+.employe-close{
+    position: absolute;
+    top: 0px;
+    right: 0;
+    font-size: 22px;
+    background-color: white;
+    border: none;
+}
+
+
+
+

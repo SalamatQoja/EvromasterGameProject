@@ -1,0 +1,16 @@
+
+.client-modal-inner {
+    width: 290px;
+    padding-top: 20px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.client-input{
+    background-color: white;
+}
+
+.client-add{
+    border: 0;
+    font-size: 0;
+}

@@ -1,0 +1,35 @@
+.game-input{
+    width: 350px;
+    outline: "none";
+    background-color: #ffff;
+    border: none;
+}
+
+.game-p{
+    font-size: 20px;
+    color: red;
+}
+
+
+
+.start-page{
+    background-image: url("../img/istockphoto-1127760047-640_adpp_is.mp4");
+    background-color: red;
+    
+}
+
+.game-title{
+    background-image: url("/src/assets/pink.jpg");
+    background-size: cover;
+    background-clip: text;
+    color: transparent;
+}
+
+.start-img{
+    width: 450px;
+    height: 400px;
+    border: 2px solid rgb(72, 44, 183);
+    border-radius: 15px;
+  
+}
+
