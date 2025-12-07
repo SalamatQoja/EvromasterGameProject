@@ -1,5 +1,5 @@
 import { call, put, takeLatest } from "redux-saga/effects";
-import { getPurchasesApi, createPurchaseApi } from "../Api/Api";
+import { getPurchasesApi, createPurchaseApi } from "../Api/Service";
 import {
     fetchPurchasesReq, fetchPurchasesSuccess, fetchPurchasesFail,
     createPurchaseReq, createPurchaseSuccess, createPurchaseFail

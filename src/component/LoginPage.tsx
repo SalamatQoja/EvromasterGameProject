@@ -14,14 +14,12 @@ type FormValues = {
     password: string;
 };
 
-
 function getRouteForRole(role?: string): string | null {
     if (!role) return null;
     const r = String(role).trim().toLowerCase();
     switch (r) {
         case "superadmin":
             return "/superadmin";
-        case "store_admin":
         case "store_admin":
         case "storeadmin":
             return "/store_admin";
@@ -32,12 +30,11 @@ function getRouteForRole(role?: string): string | null {
     }
 }
 
-
 export const LoginForm: React.FC = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     // const location = useLocation();
-    // const initialized = useAppSelector((s: any) => s.auth?.initialized ?? s.Authorzitation?.initialized ?? false);
+    const initialized = useAppSelector((s: any) => s.auth?.initialized ?? s.Authorzitation?.initialized ?? false);
 
     const { control, handleSubmit, formState: { errors, isSubmitting } } = useForm<FormValues>({
         mode: "onSubmit",
@@ -70,38 +67,38 @@ export const LoginForm: React.FC = () => {
     //         }
     //     }
     // }, [user, navigate]);
-    useEffect(() => {
-        const role = user?.role;
-        const route = getRouteForRole(role);
-
-        if (route) {
-            // optionally: prevent navigating away if already on some allowed path
-            // example: don't redirect if already in admin area
-            // if (!location.pathname.startsWith(`/${role}`)) { ... }
-
-            navigate(route, { replace: true });
-        } else if (user && !route) {
-            // user is present but role unknown — you may want to show an error or logout
-            console.warn("Unknown user role:", user.role);
-            // optionally: dispatch(logout()) or show message
-        }
-    }, [user, navigate]);
-
     // useEffect(() => {
-    //     if (!initialized) return; // wait until auth validation finished
-
-    //     const route = getRouteForRole(user?.role);
+    //     const role = user?.role;
+    //     const route = getRouteForRole(role);
 
     //     if (route) {
-    //         // avoid unnecessary navigation if already on the target path
-    //         if (location.pathname !== route) {
-    //             navigate(route, { replace: true });
-    //         }
+    //         // optionally: prevent navigating away if already on some allowed path
+    //         // example: don't redirect if already in admin area
+    //         // if (!location.pathname.startsWith(`/${role}`)) { ... }
+
+    //         navigate(route, { replace: true });
     //     } else if (user && !route) {
-    //         console.warn("Unknown user role:", user?.role);
+    //         // user is present but role unknown — you may want to show an error or logout
+    //         console.warn("Unknown user role:", user.role);
     //         // optionally: dispatch(logout()) or show message
     //     }
-    // }, [initialized, user, navigate, location.pathname]);
+    // }, [user, navigate]);
+
+    useEffect(() => {
+        if (!initialized) return; // wait until auth validation finished
+
+        const route = getRouteForRole(user?.role);
+
+        if (route) {
+            // avoid unnecessary navigation if already on the target path
+            if (location.pathname !== route) {
+                navigate(route, { replace: true });
+            }
+        } else if (user && !route) {
+            console.warn("Unknown user role:", user?.role);
+            // optionally: dispatch(logout()) or show message
+        }
+    }, [initialized, user, navigate, location.pathname]);
 
 
     // Навигация после появления user

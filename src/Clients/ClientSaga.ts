@@ -1,5 +1,5 @@
 import { call, put, takeLatest } from "redux-saga/effects";
-import { getClientApi, createClientsApi, clearBonusesApi, deleteClientApi } from "../Api/Api";
+import { getClientApi, createClientsApi, clearBonusesApi, deleteClientApi } from "../Api/Service";
 import {
     fetchClientsReq, fetchClientsSuccess, fetchClientsFail,
     createClientReq, createClientSuccess, createClientFail,
@@ -80,6 +80,11 @@ function* handleClearBonuses(action: ReturnType<typeof clearBonusesReq>): SagaIt
     try {
         const res: any = yield call(clearBonusesApi as any, action.payload);
         yield put(clearBonusesSuccess(res));
+        yield put(notify({
+            message: `Sbros "${res.store}" bonus (id:${res.bonuses_reset})`,
+            variant: "success",
+            options: { autoHideDuration: 4000 }
+        }));
         console.log("clientBonus", res);
         // После успешного сброса — обновляем список клиентов (чтобы отобразить новые бонусы)
         yield put(fetchClientsReq({ page: 1, page_size: 20 }));
@@ -87,21 +92,21 @@ function* handleClearBonuses(action: ReturnType<typeof clearBonusesReq>): SagaIt
         const body = err?.body ?? err?.message ?? "Clear bonuses failed";
         yield put(clearBonusesFail(body));
         yield put(notify({ message: `Ошибка сброса бонусов: ${String(body)}`, variant: "error" }));
-        console.error("[clientsSaga] clearBonuses error:", err);
+        // console.error("[clientsSaga] clearBonuses error:", err);
     }
 }
 
-function* handleDeleteClient(action: ReturnType<typeof deleteClientStart>): SagaIterator {
-    const clientId: number = Number(action.payload);
-    if (!clientId) {
+function* handleDeleteClient(action: PayloadAction<number>): SagaIterator {
+    const id: number = Number(action.payload);
+    if (!id) {
         yield put(deleteClientFailure("Invalid id"));
         return;
     }
     try {
         // const clientId: number = action.payload;
-        yield call(deleteClientApi as any, clientId);
-        yield put(deleteClientSuccess(clientId));
-        yield put(notify({ message: `Клиент #${clientId} удалён`, variant: "success",options: { autoHideDuration: 4000 } }));
+        yield call(deleteClientApi, id);
+        yield put(deleteClientSuccess(id));
+        yield put(notify({ message: `Клиент #${id} удалён`, variant: "success", options: { autoHideDuration: 4000 } }));
         // обновим список
         yield put(fetchClientsReq({ page: 1, page_size: 20 }));
     } catch (err: any) {

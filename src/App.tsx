@@ -1,4 +1,3 @@
-
 import { Route, Routes, Navigate} from 'react-router-dom';
 import './App.css';
 import CreateEmployeeForm from './component/EmployeesPage';
@@ -12,7 +11,6 @@ import PurchasesList from './component/PurchaseListPage';
 import AdminPanel from './component/AdminPanel';
 import StoreListPage from './component/StoreListPage';
 import CreateGameForm from './component/GameCard';
-// import GameDetail from './component/GameDetail';
 import GameList from './component/GameDetail';
 import NotificationHandler from './component/Notification';
 import { useAppSelector} from './hook';
@@ -40,7 +38,7 @@ const RoleRedirect: React.FC = () => {
   //   return <FullPageLoader />; // or <Spinner /> if you have one
   // }
 
-  // if (user) return <Navigate to="/" replace />;
+  if (user) return <Navigate to="/" replace />;
 
   const r = String(user.role).toLowerCase();
   if (r === ROLES.SUPERADMIN) return <Navigate to="/superadmin" replace />;
@@ -66,37 +64,30 @@ const App: React.FC = () => {
     <>
       <NotificationHandler />
       <Routes>
-        {/* Public */}
         <Route path="/" element={<LoginForm />} />
-
-        {/* After login root redirect to role home */}
         <Route path="/startpage" element={
           <ProtectedRoute>
             <StartPage />
           </ProtectedRoute>
         } />
-
         {/* Superadmin dashboard / home */}
         <Route path="/superadmin" element={
           <ProtectedRoute allowedRoles={[ROLES.SUPERADMIN]}>
             <AdminPanel />
           </ProtectedRoute>
-        } />
-
+        } />s
         {/* Store creation - only superadmin */}
         <Route path="/store" element={
           <ProtectedRoute allowedRoles={[ROLES.SUPERADMIN]}>
             <CreateStoreForm />
           </ProtectedRoute>
         } />
-
         {/* View stores - superadmin + store_admin (but store_admin should only view own store content) */}
         <Route path="/storeList" element={
           <ProtectedRoute allowedRoles={[ROLES.SUPERADMIN, ROLES.STORE_ADMIN]}>
             <StoreListPage />
           </ProtectedRoute>
         } />
-
         {/* Employees: create & list */}
         <Route path="/employes" element={
           <ProtectedRoute allowedRoles={[ROLES.SUPERADMIN, ROLES.STORE_ADMIN]}>
@@ -108,7 +99,6 @@ const App: React.FC = () => {
             <EmployeesList />
           </ProtectedRoute>
         } />
-
         {/* Clients - store_admin and seller (and superadmin optionally) */}
         <Route path="/client" element={
           <ProtectedRoute allowedRoles={[ROLES.SUPERADMIN, ROLES.STORE_ADMIN, ROLES.SELLER]}>
@@ -120,7 +110,6 @@ const App: React.FC = () => {
             <ClientsList />
           </ProtectedRoute>
         } />
-
         {/* Purchases */}
         <Route path="/purchase" element={
           <ProtectedRoute allowedRoles={[ROLES.SUPERADMIN, ROLES.STORE_ADMIN, ROLES.SELLER]}>
@@ -132,7 +121,6 @@ const App: React.FC = () => {
             <PurchasesList />
           </ProtectedRoute>
         } />
-
         {/* Games */}
         <Route path="/gameaction" element={
           <ProtectedRoute allowedRoles={[ROLES.SUPERADMIN, ROLES.STORE_ADMIN]}>
@@ -157,150 +145,6 @@ const App: React.FC = () => {
 
 export default App;
 
-// type Role = string | undefined | null;
-
-// // --- Protected wrapper that requires login (and optionally role) ---
-// const RequireAuth: React.FC<{ children: React.ReactElement; role?: Role }> = ({ children, role }) => {
-//   const user = useAppSelector((s: any) => (s.auth ?? s.Authorzitaion ?? {}).user);
-//   // const user = useAppSelector(s => s.Authorzitation.user)
-//   const location = useLocation();
-
-//   if (!user) {
-//     // not authenticated -> go to login, remember where we came from
-//     return <Navigate to="/superadmin" state={{ from: location }} replace />;
-//   }
-//   if (role && (user.role ?? "") !== role) {
-//     // authenticated but wrong role -> redirect to home/dashboard appropriate for role
-//     // you can customize: for now redirect to role's landing
-//     if ((user.role ?? "") === "store_admin") return <Navigate to="/store" replace />;
-//     return <Navigate to="/superadmin" replace />;
-//   }
-//   return children;
-// };
-
-// const App: React.FC = () => {
-//   const navigate = useNavigate();
-//   const dispatch = useAppDispatch();
-//   const user = useAppSelector((s: any) => (s.auth ?? s.Authorzitaion ?? {}).user);
-//   const access = useAppSelector((s: any) => (s.auth ?? s.Authorzitaion ?? {}).access);
-//   // const {access, user} = useAppSelector(s => s.Authorzitation);
-
-//   // If we have access token but no user (page reload) — fetch profile once on app start.
-//   useEffect(() => {
-//     if (access && !user) {
-//       // dispatch saga to fetch profile (will populate store.user)
-//       dispatch(fetchProfileRequest());
-//     }
-//   }, [access, user, dispatch]);
-
-//   useEffect(() => {
-//     if (user) {
-//       if (user.role === "superadmin") {
-//         navigate("/superadmin", { replace: true });
-//       }
-//       else if (user.role === "store_admin") navigate("/storeadmin", { replace: true })
-//       else if (user.role === "seller") {
-//         navigate("/seller/clients", { replace: true });
-//       }
-//     }
-//   }, [user, navigate]);
-
-
-
-// useEffect(() => {
-//   if (user) return;
-//   // const role = (user.role ?? "").toString();
-//   // If already on some internal page, do not override: only redirect when on login root
-//   // Example: if user just logged in from '/', redirect to role dashboard
-//   if (window.location.pathname === "/" || window.location.pathname === "/login") {
-//     if (user.role === "superadmin") navigate("/superadmin", { replace: true });
-//     else if (user.role === "storeadmin") navigate("/store", { replace: true });
-//     else navigate("/", { replace: true });
-//   }
-// }, [user, navigate]);
-
-//   return (
-//     <>
-//       <NotificationHandler />
-
-//       <Routes>
-//         {/* public */}
-//         <Route path="/" element={<LoginForm />} />
-
-//         {/* protected admin area */}
-//         <Route
-//           path="/superadmin/"
-//           element={
-//             <RequireAuth role="superadmin">
-//               <AdminPanel />
-//             </RequireAuth>
-//           }
-//         />
-
-//         {/* protected store admin area */}
-//         <Route
-//           path="/store_admin/*"
-//           element={
-//             <RequireAuth role="store_admin">
-//               <CreateStoreForm />
-//             </RequireAuth>
-//           }
-//         />
-
-//         {/* other protected routes (shared) */}
-//         <Route
-//           path="/storeList"
-//           element={
-//             <RequireAuth>
-//               <StoreListPage />
-//             </RequireAuth>
-//           }
-//         />
-//         <Route path="/employes" element={<RequireAuth><CreateEmployeeForm onClose={() => { }} /></RequireAuth>} />
-//         <Route path="/employesList" element={<RequireAuth><EmployeesList /></RequireAuth>} />
-//         <Route path="/client" element={<RequireAuth><CreateClientForm /></RequireAuth>} />
-//         <Route path="/clientsLIst" element={<RequireAuth><ClientsList /></RequireAuth>} />
-//         <Route path="/purchase" element={<RequireAuth><CreatePurchaseForm /></RequireAuth>} />
-//         <Route path="/purchaseList" element={<RequireAuth><PurchasesList /></RequireAuth>} />
-//         <Route path="/gameaction" element={<RequireAuth><CreateGameForm /></RequireAuth>} />
-//         <Route path="/gamedetail" element={<RequireAuth><GameList /></RequireAuth>} />
-//         <Route path="/startpage" element={<RequireAuth><StartPage /></RequireAuth>} />
-//         <Route path="/example" element={<SettingsPage />} />
-
-//         {/* fallback */}
-//         <Route path="*" element={<Navigate to="/" replace />} />
-//       </Routes>
-//     </>
-//   );
-// };
-
-// export default App;
-// function App() {
-//   return (
-//     <>
-//       <NotificationHandler />
-//       <Routes>
-//         <Route path='/' element={<LoginForm />} />
-//         <Route path='/superadmin' element={<AdminPanel />} />
-//         <Route path='/store' element={<CreateStoreForm />} />
-//         <Route path='/storeList' element={<StoreListPage />} />
-//         <Route path='/employes' element={<CreateEmployeeForm onClose={function (): void {
-//           throw new Error('Error');
-//         }} />} />
-//         <Route path='/employesList' element={<EmployeesList />} />
-//         <Route path='/client' element={<CreateClientForm />} />
-//         <Route path='/clientsLIst' element={<ClientsList />} />
-//         <Route path='/purchase' element={<CreatePurchaseForm />} />
-//         <Route path='/purchaseList' element={<PurchasesList />} />
-//         <Route path='/gameaction' element={<CreateGameForm />} />
-//         <Route path='/gamedetail' element={<GameList />} />
-//         <Route path='/startpage' element={<StartPage />} />
-//       </Routes>
-//     </>
-//   )
-// }
-
-// export default App;
 // // App.tsx (пример)
 
 // export const AppRouter: React.FC = () => {

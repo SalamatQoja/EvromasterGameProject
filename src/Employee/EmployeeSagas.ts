@@ -1,55 +1,5 @@
-// // employeesSaga.ts
-// import { call, put, takeLatest } from "redux-saga/effects";
-// import { createEmployeeApi } from "../Api/Api";
-// import {
-//     createEmployeeReq,
-//     createEmployeeSuccess,
-//     createEmployeeFail,
-// } from "../Employee/EmployeeSlice";
-// import type { PayloadAction } from "@reduxjs/toolkit";
-// import type { EmployeeRequest } from "../Employee/EmployeeType";
-// import type { SagaIterator } from "redux-saga";
-
-// function* handleCreateEmployee(action: PayloadAction<EmployeeRequest>): SagaIterator {
-//     try {
-//         const payload = action.payload;
-//         const created = yield call(createEmployeeApi, payload);
-//         yield put(createEmployeeSuccess(created));
-//         // Можно добавить: уведомление (toast) или редирект через history
-//     } catch (err: any) {
-//         // err.body может содержать validation object like { phone_number: ["..."] }
-//         const body = err?.body;
-//         const message = err?.message ?? "Server error";
-//         yield put(createEmployeeFail({ message, errors: body ?? null }));
-//     }
-// }
-
-// export function* employeesSaga() {
-//     yield takeLatest(createEmployeeReq.type, handleCreateEmployee);
-// }
-// // src/store/employeesSaga.ts
-// import { call, put, takeLatest } from "redux-saga/effects";
-// import { getEmployeesApi } from "../Api/Api";
-// import { fetchEmployeesReq, fetchEmployeesSuccess, fetchEmployeesFail } from "../Employee/EmployeeSlice";
-// import type { SagaIterator } from "redux-saga";
-// import type { PayloadAction } from "@reduxjs/toolkit";
-
-// function* handleFetchEmployees(action: PayloadAction<{ page?: number; page_size?: number; search?: string; role?: string; store?: number } | undefined>): SagaIterator {
-//     try {
-//         const params = action.payload ?? {};
-//         const resp = yield call(getEmployeesApi as any, params);
-//         yield put(fetchEmployeesSuccess(resp));
-//     } catch (err: any) {
-//         const msg = err?.body?.detail || err?.body || err?.message || "Fetch employees failed";
-//         yield put(fetchEmployeesFail(typeof msg === "string" ? msg : JSON.stringify(msg)));
-//     }
-// }
-
-// export default function* employeesWatcher() {
-//     yield takeLatest(fetchEmployeesReq.type, handleFetchEmployees);
-// }
 import { call, put, takeLatest } from "redux-saga/effects";
-import { createEmployeeApi, getEmployeesApi } from "../Api/Api";
+import { createEmployeeApi, getEmployeesApi } from "../Api/Service";
 import { createEmployeeReq, createEmployeeSuccess, createEmployeeFail, fetchEmployeesSuccess, fetchEmployeesFail, fetchEmployeesReq } from "../Employee/EmployeeSlice";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import type { CreateEmployeePayload} from "../Employee/EmployeeType";
@@ -66,7 +16,6 @@ function* handleFetchEmployees(action: PayloadAction<{ page?: number; page_size?
         yield put(fetchEmployeesFail(body));
     }
 }
-
 
 function* handleCreateEmployee(action: PayloadAction<CreateEmployeePayload>): SagaIterator {
     try {

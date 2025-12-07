@@ -88,7 +88,9 @@ const ClientsList: React.FC = () => {
     };
 
     const handleDelete = (client: any) => {
-        if (!window.confirm(`Удалить клиента ${client.full_name ?? client.phone_number} (id=${client.id})? Это действие необратимо.`)) return;
+        const message = `Удалить клиента ${client.full_name ?? client.phone_number} (id=${client.id})? Это действие необратимо.`;
+        if(!window.confirm(message)) return;
+        // if (!window.confirm(`Удалить клиента ${client.full_name ?? client.phone_number} (id=${client.id})? Это действие необратимо.`)) return;
         dispatch(deleteClientStart(client.id));
     };
 
@@ -96,7 +98,6 @@ const ClientsList: React.FC = () => {
         setSelectedClient(client);
         setPurchasemodal(true);
     };
-
 
     return (
         <Box >
@@ -199,7 +200,6 @@ const ClientsList: React.FC = () => {
                                                 "-"
                                             )}
                                         </TableCell>
-
                                         <TableCell>
                                             <Stack direction="row" ml={-1} >
                                                 <Button
@@ -220,7 +220,6 @@ const ClientsList: React.FC = () => {
                                                         border: 0, borderColor: "white", backgroundColor: "white",
                                                         outline: 0
                                                     }}
-
                                                 >
                                                     <DeleteOutlineIcon />
                                                 </Button>
@@ -242,12 +241,9 @@ const ClientsList: React.FC = () => {
                             </TableBody>
                         </Table>
                     </TableContainer>
-
-                    {/* ==== PAGINATION ==== */}
                     <Box display="flex" justifyContent="center" mt={2}>
                         <Pagination count={totalPages} page={page} onChange={handlePageChange} />
                     </Box>
-
                     {/* ==== CREATE CLIENT MODAL ==== */}
                     <Dialog open={gamemodal} onClose={() => setGamemodal(false)} sx={{ overflowY: "hidden" }}>
                         <Box sx={{ width: 315}}>
@@ -267,7 +263,6 @@ const ClientsList: React.FC = () => {
                             </Button>
                         </Box>
                     </Dialog>
-
                     {/* ==== CREATE PURCHASE MODAL ==== */}
                     <Dialog open={purchasemodal} onClose={() => setPurchasemodal(false)}>
                         <Box p={2}>
@@ -291,8 +286,6 @@ const ClientsList: React.FC = () => {
                     </Dialog>
                 </>
             )}
-
-            {/* ==== CONFIRM DIALOG ==== */}
             <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)}>
                 <DialogTitle>Подтвердите сброс бонусов</DialogTitle>
                 <DialogContent>

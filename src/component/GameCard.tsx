@@ -6,8 +6,7 @@ import { useForm, Controller, useFieldArray } from "react-hook-form";
 import { useAppDispatch, useAppSelector } from "../hook";
 import { createGameReq } from "../Games/GameSlice";
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-import { getStoresApi } from "../Api/Api"; // ваш API fetch для магазинов'i
-// import { BASE_URL } from "../Api/Api";
+import { getStoresApi } from "../Api/Service"; // ваш API fetch для магазинов'i
 
 type StoreInfo = { id: number; name: string; address?: string };
 type FormValues = {
@@ -54,11 +53,7 @@ export const CreateGameForm: React.FC<Props> = ({ onCreated }) => {
     const [storeOpen, setStoreOpen] = useState(false);
     const [storeInput, setStoreInput] = useState("");
     const fileInputRef = useRef<HTMLInputElement | null>(null);
-    // store current prize index for which we open file picker
-    // const [currentPrizeIdx, setCurrentPrizeIdx] = useState<number | null>(null);
-    // optional loading indicator per-prize
-    // const [uploadingIdx, setUploadingIdx] = useState<number | null>(null);
-
+  
     useEffect(() => {
         let active = true;
         if (!storeOpen) return;

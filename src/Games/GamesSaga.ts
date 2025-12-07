@@ -3,7 +3,7 @@ import { call, put, takeLatest } from "redux-saga/effects";
 import {
     createGameApi, activateGameApi, startGameApi, getParticipantsApi,
     drawWinnerApi, getWinnersApi, nextPrizeApi, lockGameApi, getGamesApi, updateGameApi, deleteGameApi
-} from "../Api/Api";
+} from "../Api/Service";
 import {
     createGameReq, createGameSuccess, createGameFail,
     fetchParticipantsReq, fetchParticipantsSuccess, fetchParticipantsFail,

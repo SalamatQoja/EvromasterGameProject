@@ -5,21 +5,15 @@ body {
 
 #root {
     max-width: 100%;
-    /* margin: 0; */
     padding: 0;
-    /* margin-top: 1px; */
 }
 
 .admin-panelshow {
     width: 100%;
-    /* height: 700px; */
-    /* display: flex; */
-    /* overflow: hidden; */
     margin: 0 auto;
 }
 
 .admin-panel {
-    /* width: 100%; */
     height: 720px;
     margin: 0 auto;
     display: flex;
@@ -32,7 +26,6 @@ body {
 .left-row {
     margin-top: 35px;
 }
-
 
 h3 {
     color: aliceblue;
@@ -48,10 +41,9 @@ h3 {
 }
 
 .header-inform {
-    /* width: 1188px; */
     display: flex;
     flex-direction: column;
-    /* border: 1px solid rgb(3, 55, 42); */
+
 }
 
 .header-hr {
@@ -61,12 +53,9 @@ h3 {
 .aside-word {
     color: aliceblue;
     font-family: "Montserrat", sans-serif;
-    /* font-optical-sizing: auto; */
     font-weight: 400;
-    /* font-style: normal; */
     margin-left: -50px;
-    /* font-size: 20px; */
-    /* margin-left: -10px; */
+
 }
 
 .aside-word2 {
@@ -116,7 +105,6 @@ h3 {
 }
 
 .aside-ikon5 {
-    /* transform: translate(-1px); */
     margin-left: -34px;
     color: aliceblue;
 }
@@ -138,7 +126,6 @@ h3 {
     position: absolute;
     right: 60px;
     margin-top: 10px;
-
 }
 
 .superadmin {
@@ -160,8 +147,6 @@ h3 {
 
 .main-inform {
     width: 1275px;
-    /* height: 650px; */
     margin-top: 4px;
     background-color: rgb(247, 249, 258);
-
 }

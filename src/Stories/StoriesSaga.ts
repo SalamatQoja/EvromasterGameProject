@@ -1,6 +1,5 @@
-// src/store/storesSaga.ts
 import { call, put, takeLatest } from "redux-saga/effects";
-import { createStoreApi, getFetchStoresApi } from "../Api/Api";
+import { createStoreApi, getFetchStoresApi } from "../Api/Service";
 import { createStoreReq, createStoreSuccess, createStoreFail, fetchStoresSuccess, fetchStoresFail, fetchStoresReq } from "../Stories/StoriesSlice";
 import type { SagaIterator } from "redux-saga";
 import type { StoreResponse } from "./StoriesType";
@@ -40,7 +39,6 @@ function* handleFetchStore(action: PayloadAction<{ page?: number; page_size?: nu
         yield put(notify({ message: `Ошибка получения магазинов: ${String(body)}`, variant: "error" }));
     }
 }
-
 
 export default function* storesWatcher() {
     yield takeLatest(createStoreReq.type, handleCreateStore);

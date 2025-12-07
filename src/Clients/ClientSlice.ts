@@ -79,11 +79,12 @@ const clientsSlice = createSlice({
         // === DELETE ===
         deleteClientStart(state, _action: PayloadAction<number>) {
             state.loading = true;
+            state.error = null;
         },
         deleteClientSuccess(state, _action: PayloadAction<number>) {
             state.loading = false;
             const id = _action.payload;
-            state.client = state.client.filter(c => c.id !== id);
+            state.client = state.client?.filter(c => c.id !== id) ?? [];
             state.count = Math.max(0, (state.count || 0) - 1);
         },
         deleteClientFailure(state, action: PayloadAction<string>) {

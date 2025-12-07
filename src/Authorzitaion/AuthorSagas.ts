@@ -1,16 +1,11 @@
 import { call, put, takeLatest } from "redux-saga/effects";
 import {
-    loginApi, refreshTokenApi, getCurrentProfileApi, logoutApi
-} from "../Api/Api"; 
-import {
     loginReq,
     loginSuccess,
     loginFail,
-    refreshReq,
-    refreshSuccess,
-    refreshFail,
     logout, fetchProfileRequest, fetchProfileSuccess, fetchProfileFailure
 } from "../Authorzitaion/AuthorSlice";
+import { loginApi, getCurrentProfileApi, logoutApi } from "../Api/Service";
 import type { SagaIterator } from "redux-saga";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import type { GetCurrentProfile, LoginPayload, LoginResponse, RefreshResponse } from "./AuthorType";
@@ -49,7 +44,7 @@ function* handleLogin(action: PayloadAction<LoginPayload>): SagaIterator {
         if (!user && data?.access) {
             try {
                 // getProfileApi should accept access token or use stored token internally
-                const profile: GetCurrentProfile = yield call(getCurrentProfileApi, data.access);
+                const profile: GetCurrentProfile = yield call(getCurrentProfileApi);
                 console.log("loginsagaProfil", profile);
                 user = profile;
                 if (profile) {
@@ -73,26 +68,26 @@ function* handleLogin(action: PayloadAction<LoginPayload>): SagaIterator {
     }
 }
 
-function* handleRefresh(action: PayloadAction<string | undefined>): SagaIterator {
-    try {
-        const refreshToken = action.payload ?? localStorage.getItem("refreshToken");
-        if (!refreshToken) throw new Error("No refresh token");
+// function* handleRefresh(action: PayloadAction<string | undefined>): SagaIterator {
+//     try {
+//         const refreshToken = action.payload ?? localStorage.getItem("refreshToken");
+//         if (!refreshToken) throw new Error("No refresh token");
 
-        const data: RefreshResponse = yield call(refreshTokenApi, refreshToken);
-        console.log("refresh", refreshToken);
-        persistTokensAndUser(data);
+//         const data: RefreshResponse = yield call(refreshTokenApi, refreshToken);
+//         console.log("refresh", refreshToken);
+//         persistTokensAndUser(data);
 
-        // yield put(refreshSuccess(data));
-        yield put(refreshSuccess({ access: data.access, refresh: data.refresh, user: data.user ?? undefined }));
-        console.log("refreshSaga", data);
-    } catch (err: any) {
-        removePersistedAuth();
-        const msg = err?.body?.detail || err?.message || "Refresh failed";
-        yield put(refreshFail(typeof msg === "string" ? msg : undefined));
-        // Dispatch logout to clear redux state and run handleLogout side-effects
-        yield put(logout());
-    }
-}
+//         // yield put(refreshSuccess(data));
+//         yield put(refreshSuccess({ access: data.access, refresh: data.refresh, user: data.user ?? undefined }));
+//         console.log("refreshSaga", data);
+//     } catch (err: any) {
+//         removePersistedAuth();
+//         const msg = err?.body?.detail || err?.message || "Refresh failed";
+//         yield put(refreshFail(typeof msg === "string" ? msg : undefined));
+//         // Dispatch logout to clear redux state and run handleLogout side-effects
+//         yield put(logout());
+//     }
+// }
 
 function* handleFetchProfile(): SagaIterator {
     try {
@@ -111,7 +106,6 @@ function* handleFetchProfile(): SagaIterator {
         }
     }
 }
-
 
 function* handleLogout(): SagaIterator {
     try {
@@ -132,11 +126,9 @@ function* handleLogout(): SagaIterator {
     }
 }
 
-
-
 export default function* watchAuth(): SagaIterator {
     yield takeLatest(loginReq.type, handleLogin);
-    yield takeLatest(refreshReq.type, handleRefresh);
+    // yield takeLatest(refreshReq.type, handleRefresh);
     yield takeLatest(fetchProfileRequest.type, handleFetchProfile);
     yield takeLatest(logout.type, handleLogout);
 }

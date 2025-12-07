@@ -9,7 +9,6 @@ import CreateEmployeeForm from "./EmployeesPage";
 import { teal } from '@mui/material/colors';
 
 const EmployeesList: React.FC = () => {
-    // const navigate = useNavigate();
     const dispatch = useAppDispatch();
     const items = useAppSelector((s: any) => (s.employees ?? {}).items ?? []);
     const loading = useAppSelector((s: any) => (s.employees ?? {}).loading ?? false);
@@ -58,7 +57,6 @@ const EmployeesList: React.FC = () => {
         setModal(true);
     };
 
-
     return (
         <>
             {loading && <CircularProgress />}
@@ -93,8 +91,6 @@ const EmployeesList: React.FC = () => {
                             </Button>
                         </Container>
                     </Container>
-                    {/* <Paper style={{ height: 400, width: "95%" }}> */}
-
                     <TableContainer component={Paper} sx={{ marginTop: 2.5, overflow: "hidden" }}>
                         <Table className="employe-size" sx={{ marginLeft: 4 }}>
                             <TableHead>
@@ -103,7 +99,7 @@ const EmployeesList: React.FC = () => {
                                     <TableCell><Typography sx={{ fontSize: 17.3 }} className="employe-p">Телефон номер</Typography></TableCell>
                                     <TableCell><Typography sx={{ fontSize: 17.3 }} className="employe-p" >Полный имя</Typography></TableCell>
                                     <TableCell><Typography sx={{ fontSize: 17.3 }} className="employe-p">Роль</Typography></TableCell>
-                                    {/* <TableCell>Магазин</TableCell> */}
+                                    <TableCell>Магазин</TableCell>
                                 </TableRow>
                             </TableHead>
                             <TableBody>
@@ -113,15 +109,14 @@ const EmployeesList: React.FC = () => {
                                         <TableCell><Typography sx={{ fontSize: 17.3 }} className="employe-p" >{e.phone_number}</Typography></TableCell>
                                         <TableCell><Typography sx={{ fontSize: 17.3 }} className="employe-p" >{e.full_name ?? "-"}</Typography></TableCell>
                                         <TableCell><Typography sx={{ fontSize: 17.3 }} className="employe-p" >{e.role}</Typography></TableCell>
-                                        {/* <TableCell>{e.store ? `${e.store.name} (${e.store.id})` : "-"}</TableCell> */}
+                                        <TableCell>{e.store ? `${e.store.name} (${e.store.id})` : "-"}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
                         </Table>
-
                     </TableContainer>
                     <Dialog open={modal} onClose={() => setModal(false)} sx={{overflow: "hidden"}}>
-                        <Box width={347} height={500} overflow="hidden">
+                        <Box width={347}  overflow="hidden">
                             <CreateEmployeeForm onClose={() => setModal(false)} />
                             <Box sx={{ position: "absolute", top: 0, left: 288, border: 0, outline: 0 }}>
                                 <Button onClick={() => setModal(false)} sx={{
@@ -131,7 +126,6 @@ const EmployeesList: React.FC = () => {
                             </Box>
                         </Box>
                     </Dialog>
-
                     <Box display="flex" justifyContent="center" mt={2}>
                         <Pagination count={totalPages} page={page} onChange={handlePageChange} />
                     </Box>
